@@ -1,4 +1,4 @@
-# Jogo 2D 
+# Jogo 2D
 
 Este repositório reúne o desenvolvimento de um jogo 2D de plataforma com temática medieval e fantasia. O projeto está sendo feito por uma equipe de programadores e artistas.
 
@@ -29,41 +29,6 @@ Os principais sistemas planejados são:
 - **HUD:** informações mostradas durante o jogo.
 - **Áudio:** músicas e efeitos sonoros.
 
-## Como baixar
-
-É necessário ter o Git instalado. No terminal, execute:
-
-\`\`\`bash
-git clone https://github.com/kevin40028/jogo-2D-2026.git
-cd jogo-2D-2026
-\`\`\`
-
-## Como abrir o jogo
-
-Quando o projeto Godot estiver disponível no repositório:
-
-1. Instale a versão da Godot definida pela equipe.
-2. Abra a Godot Engine e importe o projeto pelo arquivo \`project.godot\`.
-3. Execute o jogo pelo editor.
-
-## Como contribuir
-
-Cada integrante deve trabalhar na branch da sua tarefa, sem desenvolver diretamente na \`main\`.
-
-Usamos estes prefixos para identificar as branches:
-
-- \`feature/\` para funcionalidades e sistemas do jogo.
-- \`art/\` para sprites, cenários e outros recursos visuais.
-
-Quando terminar uma tarefa:
-
-1. Faça commit das alterações.
-2. Envie a branch para o GitHub.
-3. Abra um Pull Request para a \`main\`.
-4. Peça a revisão de outro integrante antes de integrar as alterações.
-
-As tarefas e seus responsáveis ficam registrados nas Issues do repositório.
-
 ## Situação atual
 
-O projeto está em desenvolvimento. As instruções de execução serão completadas quando os arquivos do jogo forem adicionados ao repositório.
+O projeto está em desenvolvimento.

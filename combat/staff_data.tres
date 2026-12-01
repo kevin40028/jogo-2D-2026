@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://combat/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+weapon_name = "wukong_staff"
+damage = 18.0
+attack_reach = 48.0
+reach = 120.0
+cooldown = 0.55
+extension_speed = 5.0
+retract_speed = 4.0
+throw_speed = 420.0
+attack_sfx = "player_attack"

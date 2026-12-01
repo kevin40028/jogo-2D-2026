@@ -1,4 +1,4 @@
-# Jogo 2D — Projeto escolar
+# Jogo 2D 
 
 Este repositório reúne o desenvolvimento de um jogo 2D de plataforma com temática medieval e fantasia. O projeto está sendo feito por uma equipe de programadores e artistas.
 

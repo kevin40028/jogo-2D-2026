@@ -5,7 +5,9 @@ extends Node2D
 @onready var enemy: CharacterBody2D = $DummyEnemy
 
 func _ready() -> void:
-	$DummyEnemy/Hurtbox.hit_received.connect(_on_dummy_hit)
+	# "damaged" é emitido depois que o dano é aplicado, então a vida mostrada
+	# já está atualizada. (Hurtbox.hit_received chega antes do take_damage.)
+	enemy.damaged.connect(_on_dummy_damaged)
 
-func _on_dummy_hit(amount: float, _source: Node) -> void:
-	label.text = "Acerto! Dano %.1f | Vida dummy %.1f" % [amount, enemy.health]
+func _on_dummy_damaged(amount: float, remaining_health: float) -> void:
+	label.text = "Acerto! Dano %.1f | Vida dummy %.1f" % [amount, remaining_health]

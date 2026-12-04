@@ -1,11 +1,12 @@
 """Gera os sprites do Wukong a partir da folha de animação (wukong_animacoes.webp).
 
-A folha é pixel art ampliada (~4,97 px de imagem por pixel do desenho) com
-16 quadros em 4 linhas:
+A folha é pixel art ampliada (~3,9 px de imagem por pixel do desenho) com
+22 quadros em 5 linhas:
     linha 1: parado (2 de frente, 2 de lado)
-    linha 2: corrida (6)
+    linha 2: corrida antiga, sempre com a mesma perna à frente (não usada)
     linha 3: pulo: agacha, impulso, no alto, caindo
     linha 4: aterrissagem: agachado, levantando
+    linha 5: corrida com as pernas alternando (6)
 
 Este script:
 1. encontra a grade de pixels e reduz a imagem ao tamanho original;
@@ -44,7 +45,7 @@ HIP_X = 22        # coluna do quadril (centro do quadro: o espelhamento não des
 # Animações do jogo: (linha, quadro) na folha, quadros por segundo, repete?
 ANIMACOES = {
     "idle": ([(0, 1), (0, 2)], 3.0, True),
-    "run": ([(1, i) for i in range(6)], 12.0, True),
+    "run": ([(4, i) for i in range(6)], 12.0, True),   # linha 5: pernas alternando
     "jump": ([(2, 0), (2, 1), (2, 2)], 15.0, False),
     "fall": ([(2, 3)], 1.0, False),
     "land": ([(3, 0), (3, 1)], 12.0, False),
@@ -278,8 +279,8 @@ def main():
     nativa = unificar_cores(limpar_contorno(tirar_fundo(reduzir(img))))
     linhas = separar_quadros(nativa)
     print("quadros por linha:", [len(linha) for linha in linhas])
-    if [len(linha) for linha in linhas] != [4, 6, 4, 2]:
-        raise SystemExit("esperava linhas com 4, 6, 4 e 2 quadros")
+    if [len(linha) for linha in linhas] != [4, 6, 4, 2, 6]:
+        raise SystemExit("esperava linhas com 4, 6, 4, 2 e 6 quadros")
     anims = montar_animacoes(alinhar(linhas))
     ys, xs = np.where(nativa[..., 3] > 0)
     gravar(anims, nativa[ys.min():ys.max() + 1, xs.min():xs.max() + 1])

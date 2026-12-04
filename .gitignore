@@ -8,3 +8,6 @@
 # Arquivos de sistema
 .DS_Store
 Thumbs.db
+
+# Cache do Python (tools/)
+__pycache__/

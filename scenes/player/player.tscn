@@ -1,26 +1,24 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
-
-[sub_resource type="Gradient" id="Gradient_placeholder"]
-offsets = PackedFloat32Array(0, 1)
-colors = PackedColorArray(0.2, 0.65, 0.3, 1, 0.2, 0.65, 0.3, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_placeholder"]
-gradient = SubResource("Gradient_placeholder")
-width = 24
-height = 32
+[ext_resource type="SpriteFrames" path="res://assets/sprites/player/wukong_frames.tres" id="2_frames"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
-size = Vector2(24, 32)
+size = Vector2(20, 60)
 
 [node name="Player" type="CharacterBody2D"]
 collision_layer = 2
 collision_mask = 33
 script = ExtResource("1_player")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-texture = SubResource("GradientTexture2D_placeholder")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -26)
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -14)
 shape = SubResource("RectangleShape2D_body")

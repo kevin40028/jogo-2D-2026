@@ -1,8 +1,9 @@
 extends CharacterBody2D
-## Jogador (Wukong): movimentação, pulo duplo, descer de plataformas, estados,
-## morte e respawn.
+## Jogador (Wukong): movimentação, pulo duplo, descer de plataformas, animação,
+## estados, morte e respawn.
 ##
-## Este script cuida SOMENTE de movimento e do ciclo de morte/respawn.
+## Este script cuida SOMENTE de movimento, da animação do personagem e do
+## ciclo de morte/respawn.
 ## Combate, vida, HUD e áudio pertencem a outros módulos, que se conectam
 ## a este script pelos sinais e métodos públicos descritos abaixo.
 
@@ -72,18 +73,35 @@ var jumps_left: int = MAX_JUMPS
 ## Posição (global) onde o jogador reaparece quando morre.
 var respawn_position: Vector2
 
+## Animação (do SpriteFrames) usada em cada estado.
+const STATE_ANIMATIONS: Dictionary = {
+	State.IDLE: &"idle",
+	State.WALKING: &"run",
+	State.JUMPING: &"jump",
+	State.FALLING: &"fall",
+	State.DEAD: &"dead",
+}
+## Animações que tocam até o fim, e em quais estados elas podem continuar.
+const ONE_SHOT_STATES: Dictionary = {
+	&"double_jump": [State.JUMPING, State.FALLING], # cambalhota no ar
+	&"land": [State.IDLE], # aterrissagem; andar ou pular a interrompe
+}
+
 # Controles internos
 var _was_on_floor: bool = false
 var _death_count: int = 0 # evita que um timer antigo faça respawn de uma morte nova
+var _one_shot: StringName = &"" # animação de ONE_SHOT_STATES tocando agora
 
-# O visual fica em um nó separado: o artista pode trocar a textura do Sprite2D
-# sem mexer neste script. (Se um dia usar AnimatedSprite2D, troque só esta linha.)
-@onready var sprite: Sprite2D = $Sprite2D
+# O visual fica em um nó separado: o artista pode trocar os quadros em
+# assets/sprites/player/wukong_frames.tres sem mexer neste script.
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 
 func _ready() -> void:
 	# O ponto inicial de respawn é onde o jogador foi colocado na fase.
 	respawn_position = global_position
+	sprite.animation_finished.connect(_on_animation_finished)
+	_update_animation()
 
 
 func _physics_process(delta: float) -> void:
@@ -99,6 +117,8 @@ func _physics_process(delta: float) -> void:
 
 	_update_jump_counter()
 	_update_state()
+	# Andando devagar, a animação de andar também fica mais lenta.
+	sprite.speed_scale = clampf(absf(velocity.x) / speed, 0.4, 1.0) if state == State.WALKING else 1.0
 
 
 # ---------------------------------------------------------------------------
@@ -123,6 +143,9 @@ func _handle_jump() -> void:
 		velocity.y = -jump_force
 		jumps_left -= 1
 		jumped.emit(is_double_jump)
+		if is_double_jump:
+			# Cambalhota: toca até o fim, depois volta para pulo/queda.
+			_play_one_shot(&"double_jump")
 
 
 ## Desce da plataforma de mão única sob os pés do jogador. Retorna false
@@ -204,6 +227,41 @@ func _change_state(new_state: State) -> void:
 	var old_state: State = state
 	state = new_state
 	state_changed.emit(new_state, old_state)
+	if new_state == State.IDLE and old_state in [State.JUMPING, State.FALLING]:
+		_play_one_shot(&"land") # pousou parado
+	else:
+		_update_animation()
+
+
+# ---------------------------------------------------------------------------
+# Animação
+# ---------------------------------------------------------------------------
+func _play_one_shot(animation: StringName) -> void:
+	_one_shot = animation
+	sprite.play(animation)
+
+
+func _update_animation(finished_one_shot: StringName = &"") -> void:
+	# Cambalhota e aterrissagem tocam até o fim enquanto o estado permitir.
+	if _one_shot != &"" and state in ONE_SHOT_STATES[_one_shot]:
+		return
+	var after_spin: bool = &"double_jump" in [_one_shot, finished_one_shot]
+	_one_shot = &""
+	var animation: StringName = STATE_ANIMATIONS[state]
+	if sprite.animation == animation:
+		return
+	sprite.play(animation)
+	if after_spin and animation == &"jump":
+		# Depois da cambalhota ainda subindo: vai direto ao quadro "no alto",
+		# sem repetir o agachar/impulso do começo do pulo.
+		sprite.frame = sprite.sprite_frames.get_frame_count(animation) - 1
+
+
+func _on_animation_finished() -> void:
+	if _one_shot != &"" and sprite.animation == _one_shot:
+		var finished: StringName = _one_shot
+		_one_shot = &""
+		_update_animation(finished)
 
 
 # ---------------------------------------------------------------------------

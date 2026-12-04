@@ -1,0 +1,185 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/test_level.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/objects/checkpoint.tscn" id="3_checkpoint"]
+
+[sub_resource type="RectangleShape2D" id="Shape_400x80"]
+size = Vector2(400, 80)
+
+[sub_resource type="RectangleShape2D" id="Shape_160x80"]
+size = Vector2(160, 80)
+
+[sub_resource type="RectangleShape2D" id="Shape_140x20"]
+size = Vector2(140, 20)
+
+[sub_resource type="RectangleShape2D" id="Shape_160x20"]
+size = Vector2(160, 20)
+
+[sub_resource type="RectangleShape2D" id="Shape_120x20"]
+size = Vector2(120, 20)
+
+[sub_resource type="RectangleShape2D" id="Shape_40x1200"]
+size = Vector2(40, 1200)
+
+[sub_resource type="RectangleShape2D" id="Shape_3000x100"]
+size = Vector2(3000, 100)
+
+[node name="TestLevel" type="Node2D"]
+script = ExtResource("1_level")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="GroundA" type="StaticBody2D" parent="World"]
+position = Vector2(200, 680)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/GroundA"]
+shape = SubResource("Shape_400x80")
+
+[node name="Visual" type="ColorRect" parent="World/GroundA"]
+offset_left = -200.0
+offset_top = -40.0
+offset_right = 200.0
+offset_bottom = 40.0
+color = Color(0.35, 0.28, 0.22, 1)
+
+[node name="GroundB" type="StaticBody2D" parent="World"]
+position = Vector2(760, 680)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/GroundB"]
+shape = SubResource("Shape_400x80")
+
+[node name="Visual" type="ColorRect" parent="World/GroundB"]
+offset_left = -200.0
+offset_top = -40.0
+offset_right = 200.0
+offset_bottom = 40.0
+color = Color(0.35, 0.28, 0.22, 1)
+
+[node name="GroundC" type="StaticBody2D" parent="World"]
+position = Vector2(1200, 680)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/GroundC"]
+shape = SubResource("Shape_160x80")
+
+[node name="Visual" type="ColorRect" parent="World/GroundC"]
+offset_left = -80.0
+offset_top = -40.0
+offset_right = 80.0
+offset_bottom = 40.0
+color = Color(0.35, 0.28, 0.22, 1)
+
+[node name="Platform1" type="StaticBody2D" parent="World"]
+position = Vector2(300, 580)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Platform1"]
+shape = SubResource("Shape_140x20")
+
+[node name="Visual" type="ColorRect" parent="World/Platform1"]
+offset_left = -70.0
+offset_top = -10.0
+offset_right = 70.0
+offset_bottom = 10.0
+color = Color(0.45, 0.4, 0.55, 1)
+
+[node name="Platform2" type="StaticBody2D" parent="World"]
+position = Vector2(480, 510)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Platform2"]
+shape = SubResource("Shape_140x20")
+
+[node name="Visual" type="ColorRect" parent="World/Platform2"]
+offset_left = -70.0
+offset_top = -10.0
+offset_right = 70.0
+offset_bottom = 10.0
+color = Color(0.55, 0.4, 0.45, 1)
+
+[node name="Platform3" type="StaticBody2D" parent="World"]
+position = Vector2(780, 580)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Platform3"]
+shape = SubResource("Shape_160x20")
+
+[node name="Visual" type="ColorRect" parent="World/Platform3"]
+offset_left = -80.0
+offset_top = -10.0
+offset_right = 80.0
+offset_bottom = 10.0
+color = Color(0.45, 0.4, 0.55, 1)
+
+[node name="Platform4" type="StaticBody2D" parent="World"]
+position = Vector2(1040, 500)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Platform4"]
+shape = SubResource("Shape_120x20")
+
+[node name="Visual" type="ColorRect" parent="World/Platform4"]
+offset_left = -60.0
+offset_top = -10.0
+offset_right = 60.0
+offset_bottom = 10.0
+color = Color(0.55, 0.4, 0.45, 1)
+
+[node name="WallLeft" type="StaticBody2D" parent="World"]
+position = Vector2(-20, 300)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WallLeft"]
+shape = SubResource("Shape_40x1200")
+
+[node name="WallRight" type="StaticBody2D" parent="World"]
+position = Vector2(1300, 300)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WallRight"]
+shape = SubResource("Shape_40x1200")
+
+[node name="Checkpoint1" parent="." instance=ExtResource("3_checkpoint")]
+position = Vector2(640, 640)
+
+[node name="Checkpoint2" parent="." instance=ExtResource("3_checkpoint")]
+position = Vector2(925, 640)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(100, 624)
+
+[node name="KillZone" type="Area2D" parent="."]
+position = Vector2(640, 820)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone"]
+shape = SubResource("Shape_3000x100")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Instructions" type="Label" parent="UI"]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 1264.0
+offset_bottom = 40.0
+text = "A/D ou setas: mover | Espaço: pular (duplo no ar) | K: morrer | R: respawn manual (só se estiver morto)"
+
+[node name="DebugLabel" type="Label" parent="UI"]
+offset_left = 16.0
+offset_top = 52.0
+offset_right = 700.0
+offset_bottom = 150.0
+text = "Debug"

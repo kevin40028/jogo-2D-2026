@@ -77,11 +77,12 @@ color = Color(0.35, 0.28, 0.22, 1)
 
 [node name="Platform1" type="StaticBody2D" parent="World"]
 position = Vector2(300, 580)
-collision_layer = 1
+collision_layer = 32
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Platform1"]
 shape = SubResource("Shape_140x20")
+one_way_collision = true
 
 [node name="Visual" type="ColorRect" parent="World/Platform1"]
 offset_left = -70.0
@@ -92,11 +93,12 @@ color = Color(0.45, 0.4, 0.55, 1)
 
 [node name="Platform2" type="StaticBody2D" parent="World"]
 position = Vector2(480, 510)
-collision_layer = 1
+collision_layer = 32
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Platform2"]
 shape = SubResource("Shape_140x20")
+one_way_collision = true
 
 [node name="Visual" type="ColorRect" parent="World/Platform2"]
 offset_left = -70.0
@@ -107,11 +109,12 @@ color = Color(0.55, 0.4, 0.45, 1)
 
 [node name="Platform3" type="StaticBody2D" parent="World"]
 position = Vector2(780, 580)
-collision_layer = 1
+collision_layer = 32
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Platform3"]
 shape = SubResource("Shape_160x20")
+one_way_collision = true
 
 [node name="Visual" type="ColorRect" parent="World/Platform3"]
 offset_left = -80.0
@@ -122,11 +125,12 @@ color = Color(0.45, 0.4, 0.55, 1)
 
 [node name="Platform4" type="StaticBody2D" parent="World"]
 position = Vector2(1040, 500)
-collision_layer = 1
+collision_layer = 32
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Platform4"]
 shape = SubResource("Shape_120x20")
+one_way_collision = true
 
 [node name="Visual" type="ColorRect" parent="World/Platform4"]
 offset_left = -60.0
@@ -175,7 +179,7 @@ offset_left = 16.0
 offset_top = 12.0
 offset_right = 1264.0
 offset_bottom = 40.0
-text = "A/D ou setas: mover | Espaço: pular (duplo no ar) | K: morrer | R: respawn manual (só se estiver morto)"
+text = "A/D ou setas: mover | Espaço: pular (duplo no ar) | S/↓ + Espaço: descer da plataforma | K: morrer | R: respawn manual (só se estiver morto)"
 
 [node name="DebugLabel" type="Label" parent="UI"]
 offset_left = 16.0

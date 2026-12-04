@@ -1,5 +1,6 @@
 extends CharacterBody2D
-## Jogador (Wukong): movimentação, pulo duplo, estados, morte e respawn.
+## Jogador (Wukong): movimentação, pulo duplo, descer de plataformas, estados,
+## morte e respawn.
 ##
 ## Este script cuida SOMENTE de movimento e do ciclo de morte/respawn.
 ## Combate, vida, HUD e áudio pertencem a outros módulos, que se conectam
@@ -20,6 +21,8 @@ signal state_changed(new_state: State, old_state: State)
 signal facing_changed(new_direction: int)
 ## Emitido a cada pulo. Pode ser conectado ao AudioManager no futuro.
 signal jumped(is_double_jump: bool)
+## Emitido quando o jogador desce de uma plataforma de mão única (baixo + pulo).
+signal dropped_through_platform
 ## Emitido quando o jogador morre. O sistema de vida (Dev 3) pode escutar.
 signal died
 ## Emitido quando o jogador reaparece.
@@ -39,6 +42,13 @@ signal respawned
 @export_group("Pulo")
 ## Força do pulo (vale para o pulo simples e para o pulo duplo).
 @export var jump_force: float = 420.0
+
+@export_group("Plataformas")
+## Layer de física das plataformas de mão única (dá para subir por baixo e
+## descer com baixo + pulo). O chão firme fica fora dela, na layer World.
+@export_range(1, 32) var platform_layer: int = 6
+## Por quanto tempo (em segundos) o jogador ignora as plataformas ao descer.
+@export var drop_through_time: float = 0.25
 
 @export_group("Morte e respawn")
 ## Se verdadeiro, o jogador reaparece sozinho após `respawn_delay` segundos.
@@ -101,12 +111,43 @@ func _apply_gravity(delta: float) -> void:
 
 
 func _handle_jump() -> void:
-	if Input.is_action_just_pressed("jump") and jumps_left > 0:
+	if not Input.is_action_just_pressed("jump"):
+		return
+	# Baixo + pulo em cima de uma plataforma de mão única: desce em vez de pular.
+	# Em chão firme (ou no ar), segue como um pulo normal.
+	if Input.is_action_pressed("move_down") and _try_drop_through():
+		return
+	if jumps_left > 0:
 		# Se ainda restam menos pulos que o máximo, este é o pulo duplo.
 		var is_double_jump: bool = jumps_left < MAX_JUMPS
 		velocity.y = -jump_force
 		jumps_left -= 1
 		jumped.emit(is_double_jump)
+
+
+## Desce da plataforma de mão única sob os pés do jogador. Retorna false
+## (e não faz nada) se ele estiver no ar ou pisando em chão firme.
+func _try_drop_through() -> bool:
+	if not is_on_floor() or not get_collision_mask_value(platform_layer):
+		return false
+
+	# Ignora as plataformas e testa se ainda sobra chão logo abaixo dos pés.
+	set_collision_mask_value(platform_layer, false)
+	if test_move(global_transform, -up_direction * 2.0):
+		# Chão firme: desfaz e deixa o pulo acontecer normalmente.
+		set_collision_mask_value(platform_layer, true)
+		return false
+
+	# As plataformas voltam a valer depois de um instante. A essa altura o
+	# jogador já passou da superfície, e a plataforma de mão única não o
+	# empurra de volta para cima.
+	get_tree().create_timer(drop_through_time, false, true).timeout.connect(_end_drop_through)
+	dropped_through_platform.emit()
+	return true
+
+
+func _end_drop_through() -> void:
+	set_collision_mask_value(platform_layer, true)
 
 
 func _handle_horizontal_movement(delta: float) -> void:

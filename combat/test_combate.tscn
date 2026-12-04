@@ -39,7 +39,7 @@ shape = SubResource("DummyBody")
 
 [node name="Staff" parent="Player" instance=ExtResource("3")]
 
-[node name="CombatController" type="Node" parent="Player"]
+[node name="CombatController" type="Node" parent="Player" node_paths=PackedStringArray("weapon")]
 script = ExtResource("2")
 weapon = NodePath("../Staff")
 

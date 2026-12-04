@@ -1,0 +1,10 @@
+# Godot 4: cache do editor, arquivos importados e credenciais de exportação.
+# É recriado sozinho quando o projeto é aberto. Nunca versionar.
+.godot/
+
+# Template de build Android (gerado pelo editor ao exportar para Android)
+/android/
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
